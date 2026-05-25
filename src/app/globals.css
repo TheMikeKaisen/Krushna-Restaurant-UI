@@ -1,0 +1,107 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Google Fonts (self-hosted via next/font, but fallback here) ── */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap');
+
+/* ── CSS Variables ── */
+:root {
+  --terra:        #B85C38;
+  --terra-light:  #D4794F;
+  --terra-pale:   #F2DDD3;
+  --cream:        #FAF6EF;
+  --linen:        #F0E9DC;
+  --linen-dark:   #E2D5C3;
+  --charcoal:     #1C1812;
+  --ink:          #2E261B;
+  --muted:        #8A7D6E;
+  --border:       #DDD3C4;
+  --sage:         #6B8F71;
+  --sage-light:   #C8DBC9;
+  --gold:         #B8964A;
+}
+
+/* ── Base Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: auto; /* Lenis takes over */
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-dm-sans, 'DM Sans', sans-serif);
+  background-color: var(--cream);
+  color: var(--ink);
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide cursor on touch devices */
+@media (hover: none) {
+  body { cursor: auto; }
+}
+
+/* ── Custom scrollbar ── */
+::-webkit-scrollbar          { width: 3px; }
+::-webkit-scrollbar-track    { background: var(--linen); }
+::-webkit-scrollbar-thumb    { background: var(--terra); border-radius: 2px; }
+
+/* ── Selection ── */
+::selection { background: var(--terra-pale); color: var(--terra); }
+
+/* ── Grain overlay ── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  animation: grain 0.4s steps(1) infinite;
+}
+
+/* ── Typography helpers ── */
+.font-display { font-family: var(--font-playfair, 'Playfair Display', Georgia, serif); }
+
+/* ── Section tag with leading line ── */
+.section-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--terra);
+}
+.section-tag::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--terra);
+  flex-shrink: 0;
+}
+
+/* ── Magnetic button base ── */
+.mag-btn { display: inline-block; will-change: transform; }
+
+/* ── GSAP reveal base states ── */
+.gsap-fade   { opacity: 0; }
+.gsap-up     { opacity: 0; transform: translateY(40px); }
+.gsap-left   { opacity: 0; transform: translateX(-40px); }
+.gsap-right  { opacity: 0; transform: translateX(40px); }
+
+/* ── Horizontal scroll section ── */
+.hscroll-panel-img {
+  will-change: transform;
+}
+
+/* ── Lenis ── */
+html.lenis         { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto; }
